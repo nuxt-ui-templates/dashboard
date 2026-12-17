@@ -54,7 +54,7 @@ const isMobile = breakpoints.smaller('lg')
         <UBadge :label="filteredMails.length" variant="subtle" />
       </template>
 
-      <template #right>
+      <template #end>
         <UTabs
           v-model="selectedTab"
           :items="tabItems"

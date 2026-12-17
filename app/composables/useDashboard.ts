@@ -32,18 +32,24 @@ const _useDashboard = () => {
     }
   })
 
-  watch(() => route.fullPath, () => {
-    isNotificationsSlideoverOpen.value = false
-
+  // The menu covers the page on mobile, close it once a link is picked
+  function closeSidebarOnMobile() {
     if (!isDesktop()) {
       isSidebarOpen.value = false
     }
+  }
+
+  watch(() => route.fullPath, () => {
+    isNotificationsSlideoverOpen.value = false
+
+    closeSidebarOnMobile()
   })
 
   return {
     isNotificationsSlideoverOpen,
     isSearchOpen,
-    isSidebarOpen
+    isSidebarOpen,
+    closeSidebarOnMobile
   }
 }
 

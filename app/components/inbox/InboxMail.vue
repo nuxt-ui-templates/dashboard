@@ -58,7 +58,7 @@ function onSubmit() {
         />
       </template>
 
-      <template #right>
+      <template #end>
         <UTooltip text="Archive">
           <UButton
             icon="i-lucide-inbox"
