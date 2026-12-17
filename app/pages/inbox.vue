@@ -48,17 +48,8 @@ const isMobile = breakpoints.smaller('lg')
 </script>
 
 <template>
-  <UDashboardPanel
-    id="inbox-1"
-    :default-size="25"
-    :min-size="20"
-    :max-size="30"
-    resizable
-  >
-    <UDashboardNavbar title="Inbox">
-      <template #leading>
-        <UDashboardSidebarCollapse />
-      </template>
+  <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+    <AppNavbar title="Inbox">
       <template #trailing>
         <UBadge :label="filteredMails.length" variant="subtle" />
       </template>
@@ -71,9 +62,9 @@ const isMobile = breakpoints.smaller('lg')
           size="xs"
         />
       </template>
-    </UDashboardNavbar>
+    </AppNavbar>
     <InboxList v-model="selectedMail" :mails="filteredMails" />
-  </UDashboardPanel>
+  </div>
 
   <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
   <div v-else class="hidden lg:flex flex-1 items-center justify-center">

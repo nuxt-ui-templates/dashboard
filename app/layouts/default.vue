@@ -4,30 +4,21 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const route = useRoute()
 const toast = useToast()
 
-const open = ref(false)
+const { isSidebarOpen, isSearchOpen } = useDashboard()
 
 const links = [[{
   label: 'Home',
   icon: 'i-lucide-house',
-  to: '/',
-  onSelect: () => {
-    open.value = false
-  }
+  to: '/'
 }, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
   to: '/inbox',
-  badge: '4',
-  onSelect: () => {
-    open.value = false
-  }
+  badge: '4'
 }, {
   label: 'Customers',
   icon: 'i-lucide-users',
-  to: '/customers',
-  onSelect: () => {
-    open.value = false
-  }
+  to: '/customers'
 }, {
   label: 'Settings',
   to: '/settings',
@@ -37,28 +28,16 @@ const links = [[{
   children: [{
     label: 'General',
     to: '/settings',
-    exact: true,
-    onSelect: () => {
-      open.value = false
-    }
+    exact: true
   }, {
     label: 'Members',
-    to: '/settings/members',
-    onSelect: () => {
-      open.value = false
-    }
+    to: '/settings/members'
   }, {
     label: 'Notifications',
-    to: '/settings/notifications',
-    onSelect: () => {
-      open.value = false
-    }
+    to: '/settings/notifications'
   }, {
     label: 'Security',
-    to: '/settings/security',
-    onSelect: () => {
-      open.value = false
-    }
+    to: '/settings/security'
   }]
 }], [{
   label: 'Feedback',
@@ -115,24 +94,46 @@ onMounted(async () => {
 </script>
 
 <template>
-  <UDashboardGroup unit="rem">
-    <UDashboardSidebar
-      id="default"
-      v-model:open="open"
-      collapsible
-      resizable
-      class="bg-elevated/25"
-      :ui="{ footer: 'lg:border-t lg:border-default' }"
+  <div class="flex h-svh overflow-hidden">
+    <USidebar
+      v-model:open="isSidebarOpen"
+      collapsible="icon"
+      :ui="{ container: 'bg-elevated/25' }"
     >
-      <template #header="{ collapsed }">
-        <TeamsMenu :collapsed="collapsed" />
+      <template #header="{ state, close }">
+        <TeamsMenu :collapsed="state === 'collapsed'" />
+
+        <UButton
+          icon="i-lucide-x"
+          color="neutral"
+          variant="ghost"
+          aria-label="Close menu"
+          class="lg:hidden"
+          @click="close"
+        />
       </template>
 
-      <template #default="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
+      <template #default="{ state }">
+        <UButton
+          icon="i-lucide-search"
+          :label="state === 'collapsed' ? undefined : 'Search...'"
+          color="neutral"
+          :variant="state === 'collapsed' ? 'ghost' : 'outline'"
+          :square="state === 'collapsed'"
+          aria-label="Search"
+          class="bg-transparent ring-default"
+          @click="isSearchOpen = true"
+        >
+          <template v-if="state === 'expanded'" #trailing>
+            <div class="flex items-center gap-0.5 ms-auto">
+              <UKbd value="meta" variant="subtle" />
+              <UKbd value="k" variant="subtle" />
+            </div>
+          </template>
+        </UButton>
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[0]"
           orientation="vertical"
           tooltip
@@ -140,7 +141,7 @@ onMounted(async () => {
         />
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[1]"
           orientation="vertical"
           tooltip
@@ -148,15 +149,15 @@ onMounted(async () => {
         />
       </template>
 
-      <template #footer="{ collapsed }">
-        <UserMenu :collapsed="collapsed" />
+      <template #footer="{ state }">
+        <UserMenu :collapsed="state === 'collapsed'" />
       </template>
-    </UDashboardSidebar>
-
-    <UDashboardSearch :groups="groups" />
+    </USidebar>
 
     <slot />
 
+    <AppSearch :groups="groups" />
+
     <NotificationsSlideover />
-  </UDashboardGroup>
+  </div>
 </template>

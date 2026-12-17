@@ -207,20 +207,14 @@ const pagination = ref({
 </script>
 
 <template>
-  <UDashboardPanel id="customers">
-    <template #header>
-      <UDashboardNavbar title="Customers">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Customers">
+      <template #end>
+        <CustomersAddModal />
+      </template>
+    </AppNavbar>
 
-        <template #right>
-          <CustomersAddModal />
-        </template>
-      </UDashboardNavbar>
-    </template>
-
-    <template #body>
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
         <UInput
           v-model="email"
@@ -325,6 +319,6 @@ const pagination = ref({
           />
         </div>
       </div>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
