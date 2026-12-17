@@ -10,8 +10,8 @@ const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-4 sm:px-6 border-b border-default">
-    <div class="flex items-center gap-1.5 min-w-0">
+  <UHeader :toggle="false" :ui="{ root: 'shrink-0', container: 'max-w-none lg:px-6', left: 'min-w-0', right: 'shrink-0' }">
+    <template #left>
       <UButton
         v-if="toggle"
         :icon="isSidebarOpen ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
@@ -28,10 +28,10 @@ const { isSidebarOpen } = useDashboard()
       </h1>
 
       <slot name="trailing" />
-    </div>
+    </template>
 
-    <div class="flex items-center shrink-0 gap-1.5">
+    <template #right>
       <slot name="end" />
-    </div>
-  </div>
+    </template>
+  </UHeader>
 </template>
