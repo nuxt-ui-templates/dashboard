@@ -17,6 +17,7 @@
     "@nuxt/ui": "^4.13.2",
     "@tanstack/charts": "^1.5.0",
     "@tanstack/table-core": "^8.21.3",
+    "@tanstack/vue-table": "^8.21.3",
     "@vueuse/core": "^14.4.0",
     "@vueuse/nuxt": "^14.4.0",
     "date-fns": "^4.4.0",
