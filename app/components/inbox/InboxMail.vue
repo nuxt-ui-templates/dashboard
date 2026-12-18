@@ -104,7 +104,7 @@ function onSubmit() {
       </p>
     </div>
 
-    <div class="flex-1 p-4 sm:p-6 overflow-y-auto">
+    <div class="flex-1 p-4 sm:p-6 overflow-y-auto overscroll-none">
       <p class="whitespace-pre-wrap">
         {{ mail.body }}
       </p>

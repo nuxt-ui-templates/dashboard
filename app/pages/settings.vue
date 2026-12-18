@@ -35,7 +35,7 @@ const links = [[{
       <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
     </div>
 
-    <div class="flex flex-col flex-1 overflow-y-auto p-4 sm:p-6 lg:py-12">
+    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none p-4 sm:p-6 lg:py-12">
       <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full lg:max-w-2xl mx-auto">
         <NuxtPage />
       </div>

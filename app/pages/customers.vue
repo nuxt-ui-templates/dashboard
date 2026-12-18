@@ -214,7 +214,7 @@ const pagination = ref({
       </template>
     </AppNavbar>
 
-    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
         <UInput
           v-model="email"
