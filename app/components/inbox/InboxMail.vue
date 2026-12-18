@@ -47,7 +47,7 @@ function onSubmit() {
 
 <template>
   <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar :title="mail.subject" :toggle="false">
+    <UDashboardNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <UButton
           icon="i-lucide-x"
@@ -58,7 +58,7 @@ function onSubmit() {
         />
       </template>
 
-      <template #end>
+      <template #right>
         <UTooltip text="Archive">
           <UButton
             icon="i-lucide-inbox"
@@ -79,7 +79,7 @@ function onSubmit() {
           />
         </UDropdownMenu>
       </template>
-    </AppNavbar>
+    </UDashboardNavbar>
 
     <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
       <div class="flex items-start gap-4 sm:my-1.5">

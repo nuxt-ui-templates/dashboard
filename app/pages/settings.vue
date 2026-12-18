@@ -28,7 +28,11 @@ const links = [[{
 
 <template>
   <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Settings" />
+    <UDashboardNavbar title="Settings" :toggle="false">
+      <template #leading>
+        <AppSidebarCollapse />
+      </template>
+    </UDashboardNavbar>
 
     <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
       <!-- NOTE: The `-mx-1` class is used to align with the sidebar toggle button here. -->
