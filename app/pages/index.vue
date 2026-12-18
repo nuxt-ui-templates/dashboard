@@ -24,11 +24,7 @@ const period = ref<Period>('daily')
 
 <template>
   <div class="flex flex-col flex-1 min-w-0">
-    <UDashboardNavbar title="Home" :toggle="false" :ui="{ right: 'gap-3' }">
-      <template #leading>
-        <AppSidebarCollapse />
-      </template>
-
+    <AppNavbar title="Home" :ui="{ right: 'gap-3' }">
       <template #right>
         <UTooltip text="Notifications" :kbds="['n']">
           <UButton
@@ -47,7 +43,7 @@ const period = ref<Period>('daily')
           <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
         </UDropdownMenu>
       </template>
-    </UDashboardNavbar>
+    </AppNavbar>
 
     <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
       <!-- NOTE: The `-ms-1` class is used to align with the sidebar toggle button here. -->
