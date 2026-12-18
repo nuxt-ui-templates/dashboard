@@ -8,7 +8,7 @@ const { isSidebarOpen, isSearchOpen, links } = useDashboard()
     collapsible="icon"
     rail
     :menu="{ title: 'Navigation' }"
-    :ui="{ container: 'bg-elevated/25', body: 'py-2' }"
+    :ui="{ container: 'bg-elevated/25', header: 'border-b-0', body: 'py-2' }"
   >
     <template #header="{ state, close }">
       <UButton
