@@ -6,8 +6,9 @@ const { isSidebarOpen, isSearchOpen, links } = useDashboard()
   <USidebar
     v-model:open="isSidebarOpen"
     collapsible="icon"
+    rail
     :menu="{ title: 'Navigation' }"
-    :ui="{ container: 'bg-elevated/25' }"
+    :ui="{ container: 'bg-elevated/25', body: 'py-2' }"
   >
     <template #header="{ state, close }">
       <TeamsMenu :collapsed="state === 'collapsed'" />
