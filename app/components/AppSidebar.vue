@@ -11,16 +11,16 @@ const { isSidebarOpen, isSearchOpen, links } = useDashboard()
     :ui="{ container: 'bg-elevated/25', body: 'py-2' }"
   >
     <template #header="{ state, close }">
-      <TeamsMenu :collapsed="state === 'collapsed'" />
-
       <UButton
         icon="i-lucide-x"
         color="neutral"
         variant="ghost"
-        aria-label="Close menu"
+        aria-label="Close sidebar"
         class="lg:hidden"
         @click="close"
       />
+
+      <TeamsMenu :collapsed="state === 'collapsed'" />
     </template>
 
     <template #default="{ state }">
@@ -35,7 +35,7 @@ const { isSidebarOpen, isSearchOpen, links } = useDashboard()
         @click="isSearchOpen = true"
       >
         <template v-if="state === 'expanded'" #trailing>
-          <div class="flex items-center gap-0.5 ms-auto">
+          <div class="hidden lg:flex items-center gap-0.5 ms-auto">
             <UKbd value="meta" variant="subtle" />
             <UKbd value="k" variant="subtle" />
           </div>
