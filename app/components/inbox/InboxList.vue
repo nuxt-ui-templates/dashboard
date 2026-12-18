@@ -43,7 +43,7 @@ defineShortcuts({
 </script>
 
 <template>
-  <div class="overflow-y-auto divide-y divide-default">
+  <div class="overflow-y-auto overscroll-none divide-y divide-default">
     <div
       v-for="(mail, index) in mails"
       :key="index"

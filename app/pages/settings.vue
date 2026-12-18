@@ -27,24 +27,18 @@ const links = [[{
 </script>
 
 <template>
-  <UDashboardPanel id="settings" :ui="{ body: 'lg:py-12' }">
-    <template #header>
-      <UDashboardNavbar title="Settings">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-      </UDashboardNavbar>
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Settings" />
 
-      <UDashboardToolbar>
-        <!-- NOTE: The `-mx-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-        <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
-      </UDashboardToolbar>
-    </template>
+    <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+      <!-- NOTE: The `-mx-1` class is used to align with the sidebar toggle button here. -->
+      <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
+    </div>
 
-    <template #body>
+    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none p-4 sm:p-6 lg:py-12">
       <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full lg:max-w-2xl mx-auto">
         <NuxtPage />
       </div>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
