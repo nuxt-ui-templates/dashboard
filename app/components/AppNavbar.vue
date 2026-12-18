@@ -19,6 +19,7 @@ const { isSidebarOpen } = useDashboard()
         color="neutral"
         variant="ghost"
         aria-label="Toggle sidebar"
+        :aria-expanded="isSidebarOpen"
         @click="isSidebarOpen = !isSidebarOpen"
       />
 
