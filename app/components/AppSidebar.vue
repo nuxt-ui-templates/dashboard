@@ -6,6 +6,7 @@ const { isSidebarOpen, isSearchOpen, links } = useDashboard()
   <USidebar
     v-model:open="isSidebarOpen"
     collapsible="icon"
+    :menu="{ title: 'Navigation' }"
     :ui="{ container: 'bg-elevated/25' }"
   >
     <template #header="{ state, close }">
