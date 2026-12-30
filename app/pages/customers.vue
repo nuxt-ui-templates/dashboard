@@ -6,6 +6,8 @@ import type { Row } from '@tanstack/table-core'
 import type { User } from '~/types'
 
 const UAvatar = resolveComponent('UAvatar')
+const CustomersPhoto = resolveComponent('CustomersPhoto')
+const Navii = defineAsyncComponent(() => import('@usenavii/vue').then(module => module.Navii))
 const UButton = resolveComponent('UButton')
 const UBadge = resolveComponent('UBadge')
 const UDropdownMenu = resolveComponent('UDropdownMenu')
@@ -100,8 +102,16 @@ const columns: TableColumn<User>[] = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h(UAvatar, {
           ...row.original.avatar,
+          as: { img: CustomersPhoto },
+          alt: row.original.avatar?.alt ?? '',
           size: 'lg'
-        }),
+        }, () => h(Navii, {
+          seed: String(row.original.id),
+          as: 'img',
+          alt: '',
+          size: 36,
+          class: 'size-full rounded-full'
+        })),
         h('div', undefined, [
           h('p', { class: 'font-medium text-highlighted' }, row.original.name),
           h('p', { class: '' }, `@${row.original.name}`)

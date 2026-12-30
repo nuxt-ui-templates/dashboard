@@ -206,6 +206,9 @@ importers:
       '@tanstack/vue-table':
         specifier: ^8.21.3
         version: 8.21.3(vue@3.5.48(typescript@6.0.3))
+      '@usenavii/vue':
+        specifier: 0.34.1
+        version: 0.34.1(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.48(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^14.4.0
         version: 14.4.0(vue@3.5.48(typescript@6.0.3))
@@ -424,6 +427,10 @@ packages:
 
   '@colordx/core@7.3.0':
     resolution: {integrity: sha512-LVzTTPhX7wpy7TkGjouA9zbbCBIw92RGm7ZQqSKFE0oYE3sMx2FGXz90eVpgw7k/+wrrY+qJ86nHXifZWMS5jA==}
+
+  '@csstools/css-tokenizer@3.0.4':
+    resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
+    engines: {node: '>=18'}
 
   '@csstools/css-tokenizer@4.0.2':
     resolution: {integrity: sha512-OoKoR0f76dCY666JlcbhmVTs2drYj1GUXZTYTcbUgJjh9Nv41aFfZ21bPQTERm5+L5cBDo466NltB2lplS5GBw==}
@@ -776,6 +783,51 @@ packages:
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@mhaadi/svg@0.5.1':
+    resolution: {integrity: sha512-Z5OoluWm2GL7LYErLAERf3QGzdwO5PQI2qaufTPHoey06I8mCl2PPlUtui+tETjFgfYE9waQXtTdelxbMHnIDA==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@angular/common': '>=20'
+      '@angular/core': '>=20'
+      '@angular/platform-browser': '>=20'
+      astro: '>=5'
+      react: '>=18'
+      react-dom: '>=18'
+      react-native: '*'
+      react-native-svg: '*'
+      solid-js: '>=1.9 <2'
+      svelte: '>=5'
+      svgo: '>=4'
+      vite: '>=5'
+      vue: '>=3'
+    peerDependenciesMeta:
+      '@angular/common':
+        optional: true
+      '@angular/core':
+        optional: true
+      '@angular/platform-browser':
+        optional: true
+      astro:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
+      solid-js:
+        optional: true
+      svelte:
+        optional: true
+      svgo:
+        optional: true
+      vite:
+        optional: true
+      vue:
+        optional: true
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -2070,6 +2122,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@usenavii/core@0.34.1':
+    resolution: {integrity: sha512-9cdRg8pQiZZXC5I1aboNMpuhNDPc301R5ez54tR0FBcZT43r3WsAd2tB//BCVVKE65rnOt/wL20dtxkkZ2i0Dw==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
+
+  '@usenavii/vue@0.34.1':
+    resolution: {integrity: sha512-gE0vRCiy8sP2MVT2nQjhRvY4Ta4cAt2GO7walvhHaje+a1j1+1p/ehuKK+p3941Nz41ACYK8JqbfUGG4uSXVEQ==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
+    peerDependencies:
+      vue: '>=3.5'
+
   '@valibot/to-json-schema@1.8.1':
     resolution: {integrity: sha512-7/3ZZ22mE29z7Y+TPg0xW5/KhvZtTEhgRDBwA4PfxUKRaJBXH+01UO5yJci7YdSlN4Pkej4sehQPaZgEnoDq+A==}
     peerDependencies:
@@ -2249,6 +2311,10 @@ packages:
     resolution: {integrity: sha512-JRgY90Sz8DDtPMsaDflvPMp9xYk69JZAmbuDvAquUVXKr2gEjqtzGNTTthLfckH0BzBqvnu31gb4a8TGLRe79g==}
     peerDependencies:
       vue: ^3.5.0
+
+  '@xmldom/xmldom@0.9.12':
+    resolution: {integrity: sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==}
+    engines: {node: '>=14.6'}
 
   abbrev@3.0.1:
     resolution: {integrity: sha512-AO2ac6pjRB3SJmGJo+v5/aK6Omggp6fsLrs6wN9bd35ulu4cCwaAU9+7ZhXjeqHVkaHThLuzH0nZr0YpCDhygg==}
@@ -5270,6 +5336,8 @@ snapshots:
 
   '@colordx/core@7.3.0': {}
 
+  '@csstools/css-tokenizer@3.0.4': {}
+
   '@csstools/css-tokenizer@4.0.2': {}
 
   '@devframes/hub-ui-onboard@1.4.0':
@@ -5596,6 +5664,15 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
+
+  '@mhaadi/svg@0.5.1(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.48(typescript@6.0.3))':
+    dependencies:
+      '@csstools/css-tokenizer': 3.0.4
+      '@iconify/utils': 3.1.7
+      '@xmldom/xmldom': 0.9.12
+    optionalDependencies:
+      vite: 8.4.0(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vue: 3.5.48(typescript@6.0.3)
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
@@ -7157,6 +7234,27 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
+  '@usenavii/core@0.34.1': {}
+
+  '@usenavii/vue@0.34.1(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.48(typescript@6.0.3))':
+    dependencies:
+      '@mhaadi/svg': 0.5.1(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.48(typescript@6.0.3))
+      '@usenavii/core': 0.34.1
+      vue: 3.5.48(typescript@6.0.3)
+    transitivePeerDependencies:
+      - '@angular/common'
+      - '@angular/core'
+      - '@angular/platform-browser'
+      - astro
+      - react
+      - react-dom
+      - react-native
+      - react-native-svg
+      - solid-js
+      - svelte
+      - svgo
+      - vite
+
   '@valibot/to-json-schema@1.8.1(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       valibot: 1.6.0(typescript@6.0.3)
@@ -7399,6 +7497,8 @@ snapshots:
   '@vueuse/shared@14.4.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
+
+  '@xmldom/xmldom@0.9.12': {}
 
   abbrev@3.0.1: {}
 
